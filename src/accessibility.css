@@ -1,0 +1,322 @@
+/**
+ * Accessibility CSS
+ * Core accessibility styles for the booking application
+ */
+
+/* Screen reader only text */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--primary-color, #6E56CF);
+  color: white;
+  padding: 8px 16px;
+  text-decoration: none;
+  border-radius: 4px;
+  z-index: 9999;
+  font-weight: 600;
+  transition: top 0.3s;
+}
+
+.skip-link:focus {
+  top: 6px;
+}
+
+/* Focus indicators */
+*:focus {
+  outline: 2px solid var(--primary-color, #6E56CF);
+  outline-offset: 2px;
+}
+
+/* Enhanced focus for interactive elements */
+button:focus,
+[role="button"]:focus,
+[role="radio"]:focus,
+[role="checkbox"]:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--primary-color, #6E56CF);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(110, 86, 207, 0.2);
+}
+
+/* Focus within for containers */
+.item-card:focus-within,
+.provider-card:focus-within,
+.time-slot:focus-within,
+.session-slot:focus-within {
+  outline: 2px solid var(--primary-color, #6E56CF);
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .item-card,
+  .provider-card,
+  .time-slot,
+  .session-slot {
+    border: 2px solid currentColor;
+  }
+  
+  .btn {
+    border: 2px solid currentColor;
+  }
+  
+  .selected {
+    background: currentColor !important;
+    color: white !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .floating-particle {
+    animation: none !important;
+  }
+}
+
+/* Enhanced touch targets for mobile */
+@media (hover: none) and (pointer: coarse) {
+  .item-card,
+  .provider-card,
+  .time-slot,
+  .session-slot,
+  .btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 12px;
+  }
+}
+
+/* Color contrast improvements */
+.unavailable,
+.full {
+  opacity: 0.6;
+  color: #666;
+}
+
+.unavailable::after,
+.full::after {
+  content: " (unavailable)";
+  clip: rect(0, 0, 0, 0);
+  position: absolute;
+}
+
+/* Progress indicator accessibility */
+.progress-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1;
+}
+
+.progress-step::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: #e0e0e0;
+  z-index: -1;
+  transform: translate(-50%, -50%);
+}
+
+.progress-step:last-child::before {
+  display: none;
+}
+
+.progress-step.completed::before {
+  background: var(--primary-color, #6E56CF);
+}
+
+/* Loading states */
+[aria-busy="true"] {
+  pointer-events: none;
+}
+
+[aria-busy="true"] * {
+  opacity: 0.7;
+}
+
+/* Error states */
+[aria-invalid="true"] {
+  border-color: #dc3545;
+  outline-color: #dc3545;
+}
+
+/* Live regions */
+[aria-live] {
+  position: relative;
+}
+
+/* Radio group styling */
+[role="radiogroup"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+[role="radio"] {
+  cursor: pointer;
+  position: relative;
+}
+
+[role="radio"][aria-checked="true"] {
+  background: var(--primary-color, #6E56CF);
+  color: white;
+}
+
+[role="radio"][aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Button states */
+.btn[aria-disabled="true"],
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Tooltip accessibility */
+[aria-describedby] {
+  position: relative;
+}
+
+/* Form field associations */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-field label {
+  font-weight: 600;
+  color: var(--text-color, #111827);
+}
+
+.form-field input:invalid {
+  border-color: #dc3545;
+}
+
+.form-field .error-message {
+  color: #dc3545;
+  font-size: 0.875rem;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .unavailable,
+  .full {
+    color: #999;
+  }
+  
+  .progress-step::before {
+    background: #444;
+  }
+}
+
+/* Print styles */
+@media print {
+  .skip-link,
+  .floating-particle,
+  .loading-animation {
+    display: none !important;
+  }
+  
+  .booking-container {
+    color: black !important;
+    background: white !important;
+  }
+}
+
+/* Windows High Contrast Mode */
+@media screen and (-ms-high-contrast: active) {
+  .item-card,
+  .provider-card,
+  .time-slot,
+  .session-slot {
+    border: 2px solid;
+  }
+  
+  .selected {
+    background: highlight;
+    color: highlighttext;
+  }
+  
+  .btn {
+    border: 2px solid buttontext;
+  }
+}
+
+/* iOS VoiceOver rotor navigation */
+[role="main"] {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Focus trap for modal-like content */
+.modal-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-content:focus {
+  outline: none;
+}
+
+/* Ensure sufficient color contrast */
+:root {
+  --focus-color: #2563eb;
+  --error-color: #dc2626;
+  --success-color: #16a34a;
+  --warning-color: #d97706;
+}
+
+/* Keyboard navigation helpers */
+.keyboard-nav-active *:focus {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+/* Touch device adaptations */
+@media (pointer: coarse) {
+  .interactive-element {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
